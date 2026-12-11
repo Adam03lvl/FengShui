@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class VacuumController : MonoBehaviour
 {
-
   InputAction movement;
   Vector2 vacPos;
 
