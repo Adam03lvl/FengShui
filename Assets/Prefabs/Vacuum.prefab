@@ -1293,6 +1293,7 @@ GameObject:
   - component: {fileID: 3360203018922948915}
   - component: {fileID: 2014654513524770300}
   - component: {fileID: 1918634130339012574}
+  - component: {fileID: 7382900618171489847}
   m_Layer: 0
   m_Name: Vacuum
   m_TagString: Untagged
@@ -1395,5 +1396,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2c798e587690122a80d1c63fa425d53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vacuum
-  batteryTime: 5
+  batteryTime: 60
   batteryImage: {fileID: 6695344651709951245}
+--- !u!114 &7382900618171489847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8872809056607021939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 358703d5416f2de09a1bc894145dcbf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConeAttraction
+  radius: 4
+  angle: 45
