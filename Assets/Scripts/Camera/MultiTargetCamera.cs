@@ -18,13 +18,11 @@ public class MultiTargetCamera : MonoBehaviour
   void Start()
   {
     cam = GetComponent<Camera>();
-    targets.Add(GameManager.I.Dust.transform);
-    targets.Add(GameManager.I.Vacuum.transform);
   }
 
   void LateUpdate()
   {
-    if (targets.Count == 0)
+    if (targets.Count < 2)
       return;
 
     Move();

@@ -2,13 +2,17 @@ using UnityEngine;
 
 public class Dust: MonoBehaviour
 {
-  [SerializeField] private int Health;
+  [SerializeField] int Health;
+  [SerializeField] float massFactor;
+  float mass;
+
   DustController controller;
 
   public DeathEvent deathEvent;
 
   void Start(){
     controller = GetComponent<DustController>();
+    UIManager.I.SetHealth(Health.ToString());
     Spawn();
   }
 

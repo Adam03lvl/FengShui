@@ -4,11 +4,16 @@ public class Vacuum : MonoBehaviour
 {
   [SerializeField] float batteryTime;
   float timer;
+  VacuumController controller;
 
   public DeathEvent deathEvent;
 
+  public void ToggleController(bool on)
+    => controller.enabled = on;
+
   void Start()
   {
+    controller = GetComponent<VacuumController>();
     timer = batteryTime;
   }
 
