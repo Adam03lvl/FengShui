@@ -1,9 +1,16 @@
 using UnityEngine;
 
-enum State{
+enum GameState{
   Menu,
-  Death
+  End
 }
+
+public enum WinState{
+  Vacuum,
+  Dust
+}
+
+public delegate void DeathEvent(WinState winner);
 
 public class GameManager : Singleton<GameManager>
 {
@@ -16,18 +23,16 @@ public class GameManager : Singleton<GameManager>
   public Vacuum Vacuum { get => _vacuum; }
   public Dust Dust { get => _dust; }
 
-  State state = State.Menu;
+  GameState state = GameState.Menu;
 
   void Start()
   {
+    Vacuum.deathEvent = TriggerGameOver;
+    Dust.deathEvent = TriggerGameOver;
   }
 
-  void Update()
+  public void TriggerGameOver(WinState winner)
   {
-  }
-
-  public void TriggerDeath()
-  {
-    state = State.Death;
+    state = GameState.End;
   }
 }

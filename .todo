@@ -1,6 +1,7 @@
-[] Camera Following
-[] Vacuum Radius
-[] Dust Transparency
+[X] Camera Following
 [X] UI Setup
 [X] Dust Spawning
+[X] End States
+[] Vacuum Radius
+[] Dust Transparency
 

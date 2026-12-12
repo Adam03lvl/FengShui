@@ -3,8 +3,12 @@ using UnityEngine;
 public class Dust: MonoBehaviour
 {
   [SerializeField] private int Health;
+  DustController controller;
+
+  public DeathEvent deathEvent;
 
   void Start(){
+    controller = GetComponent<DustController>();
     Spawn();
   }
 
@@ -18,7 +22,7 @@ public class Dust: MonoBehaviour
 
   void OnTriggerEnter(){
     if(Health == 1){
-      GameManager.Instance.TriggerDeath();
+      deathEvent(WinState.Dust);
       return;
     }
 
@@ -27,7 +31,7 @@ public class Dust: MonoBehaviour
 
     Health--;
 
-    UI.Instance.SetHealth(Health.ToString());
+    UIManager.I.SetHealth(Health.ToString());
     Spawn();
   }
 }

@@ -18,8 +18,8 @@ public class MultiTargetCamera : MonoBehaviour
   void Start()
   {
     cam = GetComponent<Camera>();
-    targets.Add(GameManager.Instance.Dust.transform);
-    targets.Add(GameManager.Instance.Vacuum.transform);
+    targets.Add(GameManager.I.Dust.transform);
+    targets.Add(GameManager.I.Vacuum.transform);
   }
 
   void LateUpdate()
@@ -54,18 +54,7 @@ public class MultiTargetCamera : MonoBehaviour
   }
 
   float GetGreatestDistance()
-  {
-    if(targets.Count == 2){
-      return Vector3.Distance(targets[0].position, targets[1].position);
-    }
-
-    var bounds = new Bounds(targets[0].position, Vector3.zero);
-    for (int i = 1; i < targets.Count; i++)
-    {
-      bounds.Encapsulate(targets[i].position);
-    }
-    return bounds.size.x;
-  }
+    => Vector3.Distance(targets[0].position, targets[1].position);
 
   Vector3 GetCenterPoint()
   {
