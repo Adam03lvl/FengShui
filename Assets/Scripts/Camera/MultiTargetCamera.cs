@@ -37,10 +37,8 @@ public class MultiTargetCamera : MonoBehaviour
     float delta = GetGreatestDistance() - lastDistance; 
     lastDistance = GetGreatestDistance();
 
-
-    float newHeight = pos.y + 2 * delta;
-    if(newHeight < minHeight || newHeight > maxHeight)
-      return;
+    float newHeight = pos.y + 2f * delta;
+    newHeight = Mathf.Clamp(newHeight, minHeight, maxHeight);
 
     pos.y = Mathf.Lerp(pos.y, newHeight, smoothTime);
     transform.position = pos;

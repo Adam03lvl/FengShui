@@ -3,12 +3,16 @@ using TMPro;
 
 public class UIManager : Singleton<UIManager>
 {
-  [SerializeField] TextMeshProUGUI healthText;
-  [SerializeField] TextMeshProUGUI timeText;
+  [SerializeField] TextMeshProUGUI health;
+  [SerializeField] TextMeshProUGUI time;
+  [SerializeField] TextMeshProUGUI debug;
 
   public void SetHealth(string value)
-    => healthText.text = value;
+    => health.text = value;
 
   public void SetTime(string value)
-    => timeText.text = value;
+    => time.text = value;
+
+  public void SetDebug(string value)
+    => debug.text = value;
 }
