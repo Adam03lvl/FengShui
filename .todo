@@ -3,6 +3,7 @@
 [X] Dust Spawning
 [X] End States
 [X] Dust Transparency
-[] Vacuum Radius
-[] Mass Increase
+[X] Mass Increase
+[] Vacuum Attraction
+[] UI State management
 

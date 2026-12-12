@@ -39,7 +39,8 @@ public class Dust: MonoBehaviour
     Shader.SetGlobalFloat("_CutoutRadius", radius);
   }
 
-  void OnTriggerEnter(){
+  void SiphonTrigger()
+  {
     if(Health == 1){
       deathEvent(WinState.Dust);
       return;
@@ -52,5 +53,26 @@ public class Dust: MonoBehaviour
 
     UIManager.I.SetHealth(Health.ToString());
     Spawn();
+  }
+
+
+  void AccumulateMass()
+  {
+    mass += massFactor;
+    if(transform.localScale.magnitude<4.5f){
+      transform.localScale += .05f*mass * new Vector3(1f, 0f, 1f) * Time.deltaTime; 
+    }
+  }
+
+  void OnTriggerStay(Collider other)
+  {
+    if(other.CompareTag("Furniture"))
+      AccumulateMass();
+  }
+
+  void OnTriggerEnter(Collider other)
+  {
+    if (other.CompareTag("Siphon"))
+      SiphonTrigger();
   }
 }
