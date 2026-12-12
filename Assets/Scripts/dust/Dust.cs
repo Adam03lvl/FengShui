@@ -3,10 +3,11 @@ using UnityEngine;
 public class Dust: MonoBehaviour
 {
   [SerializeField] int Health;
-  [SerializeField] float massFactor;
-  float mass;
+  [SerializeField] float MassFactor;
+  [SerializeField] float InitMass;
   Camera camera;
 
+  float mass;
   DustController controller;
 
   public DeathEvent deathEvent;
@@ -29,6 +30,8 @@ public class Dust: MonoBehaviour
     float z = UnityEngine.Random.Range(0, 20);
 
     transform.position = new(x, 0, z);  
+    transform.localScale = Vector3.one;
+    mass = InitMass;
   }
 
   void HandleCutout()
@@ -58,21 +61,23 @@ public class Dust: MonoBehaviour
 
   void AccumulateMass()
   {
-    mass += massFactor;
-    if(transform.localScale.magnitude<4.5f){
-      transform.localScale += .05f*mass * new Vector3(1f, 0f, 1f) * Time.deltaTime; 
+    mass += MassFactor;
+    if(transform.localScale.magnitude<3f){
+      transform.localScale += .1f*MassFactor * new Vector3(1f, 0f, 1f) * Time.deltaTime; 
     }
-  }
-
-  void OnTriggerStay(Collider other)
-  {
-    if(other.CompareTag("Furniture"))
-      AccumulateMass();
   }
 
   void OnTriggerEnter(Collider other)
   {
     if (other.CompareTag("Siphon"))
       SiphonTrigger();
+  }
+
+  void OnTriggerStay(Collider other)
+  {
+    if(other.CompareTag("Furniture"))
+    {
+      AccumulateMass();
+    }
   }
 }
