@@ -5,6 +5,7 @@ public class Dust: MonoBehaviour
   [SerializeField] int Health;
   [SerializeField] float massFactor;
   float mass;
+  Camera camera;
 
   DustController controller;
 
@@ -13,7 +14,13 @@ public class Dust: MonoBehaviour
   void Start(){
     controller = GetComponent<DustController>();
     UIManager.I.SetHealth(Health.ToString());
+    camera = Camera.main;
     Spawn();
+  }
+
+  void Update()
+  {
+    HandleCutout();
   }
 
   public void Spawn()
@@ -22,6 +29,14 @@ public class Dust: MonoBehaviour
     float z = UnityEngine.Random.Range(0, 20);
 
     transform.position = new(x, 0, z);  
+  }
+
+  void HandleCutout()
+  {
+    Vector2 screenPos = camera.WorldToViewportPoint(transform.position);
+    float radius = 1/(2f*camera.transform.position.y);
+    Shader.SetGlobalVector("_CutoutCenter", screenPos);
+    Shader.SetGlobalFloat("_CutoutRadius", radius);
   }
 
   void OnTriggerEnter(){

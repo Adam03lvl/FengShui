@@ -18,7 +18,7 @@ public class GameManager : Singleton<GameManager>
 {
   [SerializeField] GameObject vacuumPrefab; 
   [SerializeField] GameObject dustPrefab;
-  [SerializeField] MultiTargetCamera Camera;
+  MultiTargetCamera multTargetCam;
 
   GameObject vacuumObj;
   GameObject dustObj;
@@ -37,6 +37,7 @@ public class GameManager : Singleton<GameManager>
   {
     base.OnAwake();
     restartAction = InputSystem.actions.FindAction("Restart");
+    multTargetCam = Camera.main.GetComponent<MultiTargetCamera>();
   }
 
   void Start()
@@ -61,15 +62,15 @@ public class GameManager : Singleton<GameManager>
     Vacuum.deathEvent = TriggerGameOver;
     Dust.deathEvent = TriggerGameOver;
 
-    Camera.targets.Add(Dust.transform);
-    Camera.targets.Add(Vacuum.transform);
+    multTargetCam.targets.Add(Dust.transform);
+    multTargetCam.targets.Add(Vacuum.transform);
     state = GameState.Playing;
   }
 
   public void TriggerGameOver(WinState winner)
   {
     state = GameState.End;
-    Camera.targets.Clear();
+    multTargetCam.targets.Clear();
     Destroy(vacuumObj);
     Destroy(dustObj);
   }

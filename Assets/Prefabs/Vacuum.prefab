@@ -155,7 +155,7 @@ MonoBehaviour:
   mouseXRadius: 0
   mouseYRadius: 0
   minDistance: 1
-  velocity: 4
+  velocity: 6
 --- !u!114 &4611544990162470929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2c798e587690122a80d1c63fa425d53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vacuum
-  batteryTime: 5
+  batteryTime: 60
 --- !u!1 &8967930901930209331
 GameObject:
   m_ObjectHideFlags: 0
