@@ -199,5 +199,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bdcba81f9ba2dc49018c7a7ff89f35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dust
-  Health: 10
+  Health: 5
   massFactor: 1
