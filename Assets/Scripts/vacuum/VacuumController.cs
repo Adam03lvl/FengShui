@@ -11,8 +11,6 @@ public class VacuumController : MonoBehaviour
 
   [SerializeField] private float rotationSpeed;
   [SerializeField] private float maxRadius;
-  [SerializeField] private float mouseXRadius;
-  [SerializeField] private float mouseYRadius;
   [SerializeField] private float minDistance;
   [SerializeField] private float velocity;
 

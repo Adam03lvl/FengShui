@@ -8,8 +8,12 @@ public class ConeAttraction : MonoBehaviour
   Transform target;
   float cosAngle;
 
+  delegate void Attract(Vector3 direction);
+  Attract attract;
+
   void Start()
   {
+    attract = GameManager.I.Dust.Attract;
     target = GameManager.I.Dust.transform;
     cosAngle = Mathf.Cos(angle);
   }
@@ -21,9 +25,6 @@ public class ConeAttraction : MonoBehaviour
     float distance = Vector3.Distance(target.position, transform.position);
 
     if(dot > cosAngle && distance < radius)
-    {
-      UIManager.I.SetDebug("IN IN IN");
-    }else 
-      UIManager.I.SetDebug("OUT OUT OUT");
+      attract(-direction);
   }
 }
