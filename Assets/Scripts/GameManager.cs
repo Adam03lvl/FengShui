@@ -18,6 +18,9 @@ public class GameManager : Singleton<GameManager>
 {
   [SerializeField] GameObject vacuumPrefab; 
   [SerializeField] GameObject dustPrefab;
+
+  [SerializeField] public MeshRenderer[] rooms;
+
   MultiTargetCamera multTargetCam;
 
   GameObject vacuumObj;

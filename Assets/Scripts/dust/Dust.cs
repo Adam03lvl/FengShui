@@ -5,6 +5,8 @@ public class Dust: MonoBehaviour
   [SerializeField] int Health;
   [SerializeField] float MassFactor;
   [SerializeField] float InitMass;
+  [SerializeField] int spawnOffset;
+
   Camera camera;
 
   float mass;
@@ -26,8 +28,16 @@ public class Dust: MonoBehaviour
 
   public void Spawn()
   {
-    float x = UnityEngine.Random.Range(0, 30);
-    float z = UnityEngine.Random.Range(0, 20);
+    int room = UnityEngine.Random.Range(0, 2);
+    Bounds roomBounds = GameManager.I.rooms[room].bounds;
+
+    float xMin = roomBounds.min.x + spawnOffset;
+    float xMax = roomBounds.max.x - spawnOffset;
+    float zMin = roomBounds.min.z + spawnOffset;
+    float zMax = roomBounds.max.z - spawnOffset;
+
+    float x = UnityEngine.Random.Range(xMin, xMax);
+    float z = UnityEngine.Random.Range(zMin, zMax);
 
     transform.position = new(x, 0, z);  
     transform.localScale = Vector3.one;
