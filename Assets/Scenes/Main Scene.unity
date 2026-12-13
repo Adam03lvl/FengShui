@@ -18258,6 +18258,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   vacuumPrefab: {fileID: 8872809056607021939, guid: d08ec0e9043417b3ba96a90a84733fce, type: 3}
   dustPrefab: {fileID: 4033957804741392384, guid: 48046508237efe2c4a2e634f5df11665, type: 3}
+  rooms:
+  - {fileID: 4419275393342756994}
+  - {fileID: 6364509511693129791}
+  - {fileID: 4400096506115631954}
 --- !u!1 &1375824376
 GameObject:
   m_ObjectHideFlags: 0
@@ -29613,7 +29617,7 @@ GameObject:
   - component: {fileID: 2020338884289348168}
   - component: {fileID: 7774780909052233373}
   - component: {fileID: 2385693630942452147}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Plane (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32084,7 +32088,7 @@ GameObject:
   - component: {fileID: 6364509511693129791}
   - component: {fileID: 4395450540465605638}
   - component: {fileID: 2044479550330194600}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Plane (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33134,7 +33138,7 @@ GameObject:
   - component: {fileID: 4419275393342756994}
   - component: {fileID: 1181076923684270005}
   - component: {fileID: 7258076871288636485}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Plane (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33213,7 +33217,7 @@ GameObject:
   - component: {fileID: 4400096506115631954}
   - component: {fileID: 305126662579471241}
   - component: {fileID: 2545411799925675365}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Plane (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

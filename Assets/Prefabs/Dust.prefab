@@ -203,6 +203,7 @@ MonoBehaviour:
   Health: 5
   MassFactor: 1
   InitMass: 2
+  spawnOffset: 2
 --- !u!1 &4174262371515117420
 GameObject:
   m_ObjectHideFlags: 0
