@@ -11,8 +11,12 @@ public class Dust: MonoBehaviour
   DustController controller;
 
   public DeathEvent deathEvent;
+
   public void Attract(Vector3 direction) 
     => controller.Attract(direction);
+
+  public void ToggleController(bool on) 
+    => controller.enabled = on;
 
   void Start(){
     controller = GetComponent<DustController>();
