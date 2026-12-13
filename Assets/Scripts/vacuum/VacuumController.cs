@@ -12,7 +12,7 @@ public class VacuumController : MonoBehaviour
   [SerializeField] private float rotationSpeed;
   [SerializeField] private float maxRadius;
   [SerializeField] private float minDistance;
-  [SerializeField] private float velocity;
+  [SerializeField] private float movSpeed;
 
   Vector3 mousePos;
 
@@ -38,7 +38,7 @@ public class VacuumController : MonoBehaviour
         Quaternion.LookRotation(mouseDirection),
         rotationSpeed * Time.deltaTime);
 
-    rigidBody.position += transform.forward * Mathf.Max(velocity, 0) * Time.deltaTime;
+    rigidBody.position += transform.forward * Mathf.Max(movSpeed, 0) * Time.deltaTime;
   }
 
   private Vector3 GetMouseDirection()

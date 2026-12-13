@@ -96,10 +96,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15689f03860d312678e54c9c69031032, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  movSpeed: 5
+  movSpeed: 6
   MassFactor: 0.5
   InitMass: 1
-  attractionSpeed: 1
+  attractionSpeed: 2
 --- !u!114 &1150868583442351357
 MonoBehaviour:
   m_ObjectHideFlags: 0
