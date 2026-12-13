@@ -1,13 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-enum GameState{
+public enum GameState{
   Menu,
+  Start,
   Playing,
+  Restart,
   End
 }
 
 public enum WinState{
+  None,
   Vacuum,
   Dust
 }
@@ -34,7 +37,17 @@ public class GameManager : Singleton<GameManager>
   public Vacuum Vacuum { get => _vacuum; }
   public Dust Dust { get => _dust; }
 
-  GameState state = GameState.Playing;
+  GameState state = GameState.Menu;
+  WinState winner = WinState.None;
+
+  public void SetState(GameState newState)
+    => state = newState;
+
+  public void SetControls(bool on)
+  {
+    Dust.ToggleController(on);
+    Vacuum.ToggleController(on);
+  }
 
   protected override void OnAwake()
   {
@@ -46,12 +59,54 @@ public class GameManager : Singleton<GameManager>
   void Start()
   {
     Init();
+    SetControls(false);
   }
 
   void Update()
   {
-    if(state == GameState.End && restartAction.WasPressedThisFrame())
-      Init();
+    UIManager.I.SetDebug(state.ToString());
+    switch(state)
+    {
+      case GameState.Menu:
+        HandleMenu();
+        break;
+      case GameState.Start:
+        HandleGameStart();
+        break;
+      case GameState.Restart:
+        HandleRestart();
+        break;
+      case GameState.End:
+        HandleEnd();
+        break;
+      default:
+        break;
+    }
+  }
+
+  void HandleMenu()
+    => UIManager.I.SetStartMenu(true);
+
+  void HandleGameStart()
+  {
+    SetState(GameState.Playing);
+    UIManager.I.SetStartMenu(false);
+    SetControls(true);
+  }
+
+  void HandleEnd()
+  {
+    multTargetCam.targets.Clear();
+    Destroy(vacuumObj);
+    Destroy(dustObj);
+    UIManager.I.SetEndScreen(winner, true);
+  }
+
+  void HandleRestart()
+  {
+    SetState(GameState.Start);
+    Init();
+    UIManager.I.SetEndScreen(winner, false);
   }
 
   void Init()
@@ -67,14 +122,11 @@ public class GameManager : Singleton<GameManager>
 
     multTargetCam.targets.Add(Dust.transform);
     multTargetCam.targets.Add(Vacuum.transform);
-    state = GameState.Playing;
   }
 
-  public void TriggerGameOver(WinState winner)
+  public void TriggerGameOver(WinState w)
   {
-    state = GameState.End;
-    multTargetCam.targets.Clear();
-    Destroy(vacuumObj);
-    Destroy(dustObj);
+    SetState(GameState.End);
+    winner = w;
   }
 }
