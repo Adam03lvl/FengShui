@@ -1380,8 +1380,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VacuumController
   rotationSpeed: 5
   maxRadius: 10
-  mouseXRadius: 0
-  mouseYRadius: 0
   minDistance: 1
   velocity: 6
 --- !u!114 &1918634130339012574
@@ -1410,5 +1408,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 358703d5416f2de09a1bc894145dcbf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeAttraction
-  radius: 4
-  angle: 45
+  radius: 2
+  angle: 30

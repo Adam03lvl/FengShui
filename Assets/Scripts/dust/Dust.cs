@@ -3,8 +3,6 @@ using UnityEngine;
 public class Dust: MonoBehaviour
 {
   [SerializeField] int Health;
-  [SerializeField] float MassFactor;
-  [SerializeField] float InitMass;
   [SerializeField] int spawnOffset;
 
   Camera camera;
@@ -13,6 +11,8 @@ public class Dust: MonoBehaviour
   DustController controller;
 
   public DeathEvent deathEvent;
+  public void Attract(Vector3 direction) 
+    => controller.Attract(direction);
 
   void Start(){
     controller = GetComponent<DustController>();
@@ -39,9 +39,8 @@ public class Dust: MonoBehaviour
     float x = UnityEngine.Random.Range(xMin, xMax);
     float z = UnityEngine.Random.Range(zMin, zMax);
 
+    controller.Reset();
     transform.position = new(x, 0, z);  
-    transform.localScale = Vector3.one;
-    mass = InitMass;
   }
 
   void HandleCutout()
@@ -68,15 +67,6 @@ public class Dust: MonoBehaviour
     Spawn();
   }
 
-
-  void AccumulateMass()
-  {
-    mass += MassFactor;
-    if(transform.localScale.magnitude<3f){
-      transform.localScale += .1f*MassFactor * new Vector3(1f, 0f, 1f) * Time.deltaTime; 
-    }
-  }
-
   void OnTriggerEnter(Collider other)
   {
     if (other.CompareTag("Siphon"))
@@ -86,8 +76,6 @@ public class Dust: MonoBehaviour
   void OnTriggerStay(Collider other)
   {
     if(other.CompareTag("Furniture"))
-    {
-      AccumulateMass();
-    }
+      controller.AccumulateMass();
   }
 }
