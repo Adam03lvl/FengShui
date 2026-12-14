@@ -1,9 +1,11 @@
 using UnityEngine;
+using System.Collections;
 
 public class Dust: MonoBehaviour
 {
   [SerializeField] int Health;
   [SerializeField] int spawnOffset;
+  AudioSource deathAudio;
 
   Camera camera;
 
@@ -19,6 +21,7 @@ public class Dust: MonoBehaviour
     => controller.enabled = on;
 
   void Start(){
+    deathAudio = GameManager.I.dustAudio;
     controller = GetComponent<DustController>();
     UIManager.I.SetHealth(Health.ToString());
     camera = Camera.main;
@@ -68,13 +71,23 @@ public class Dust: MonoBehaviour
     Health--;
 
     UIManager.I.SetHealth(Health.ToString());
-    Spawn();
   }
 
   void OnTriggerEnter(Collider other)
   {
     if (other.CompareTag("Siphon"))
-      SiphonTrigger();
+      StartCoroutine(DelaySpawn());
+  }
+
+  IEnumerator DelaySpawn()
+  {
+    deathAudio.Play();
+    transform.Translate(new(0, -5f, 0));
+    ToggleController(false);
+    yield return new WaitForSeconds(.5f);
+    SiphonTrigger();
+    ToggleController(true);
+    Spawn();
   }
 
   void OnTriggerStay(Collider other)

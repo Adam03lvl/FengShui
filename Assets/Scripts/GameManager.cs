@@ -21,6 +21,8 @@ public class GameManager : Singleton<GameManager>
 {
   [SerializeField] GameObject vacuumPrefab; 
   [SerializeField] GameObject dustPrefab;
+  [SerializeField] AudioSource vacuumAudio;
+  [SerializeField] public AudioSource dustAudio;
 
   [SerializeField] public MeshRenderer[] rooms;
 
@@ -64,7 +66,6 @@ public class GameManager : Singleton<GameManager>
 
   void Update()
   {
-    UIManager.I.SetDebug(state.ToString());
     switch(state)
     {
       case GameState.Menu:
@@ -92,6 +93,7 @@ public class GameManager : Singleton<GameManager>
     SetState(GameState.Playing);
     UIManager.I.SetStartMenu(false);
     SetControls(true);
+    vacuumAudio.Play();
   }
 
   void HandleEnd()
@@ -126,6 +128,7 @@ public class GameManager : Singleton<GameManager>
 
   public void TriggerGameOver(WinState w)
   {
+    vacuumAudio.Stop();
     SetState(GameState.End);
     winner = w;
   }

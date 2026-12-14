@@ -99,7 +99,7 @@ MonoBehaviour:
   movSpeed: 6
   MassFactor: 0.5
   InitMass: 1
-  attractionSpeed: 2
+  attractionSpeed: 3
 --- !u!114 &1150868583442351357
 MonoBehaviour:
   m_ObjectHideFlags: 0

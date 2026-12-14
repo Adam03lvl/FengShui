@@ -480,10 +480,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -454.666748046875,
-            "y": 236.00001525878906,
-            "width": 133.33331298828125,
-            "height": 35.99998474121094
+            "x": -428.99993896484375,
+            "y": 216.99998474121094,
+            "width": 131.99993896484375,
+            "height": 34.0
         }
     },
     "m_Slots": [
@@ -529,7 +529,12 @@
     "hideConnector": false,
     "m_Hidden": false,
     "m_PerRendererData": false,
-    "m_customAttributes": [],
+    "m_customAttributes": [
+        {
+            "name": "MyCustomAttribute",
+            "value": ""
+        }
+    ],
     "m_Value": {
         "m_SerializedTexture": "",
         "m_Guid": ""
@@ -1262,8 +1267,8 @@
     "m_ObjectId": "4d3bedd12ede46a380d3c30b6e9ee315",
     "m_Title": "Aspect Ration ",
     "m_Position": {
-        "x": -1614.6666259765625,
-        "y": 486.00006103515625
+        "x": -1614.0,
+        "y": 485.99993896484375
     }
 }
 
@@ -3079,8 +3084,8 @@
     "m_ObjectId": "eb2de58bb54c4460a1db840a551e5489",
     "m_Title": "ScreenSpace offset from Center",
     "m_Position": {
-        "x": -1823.3333740234375,
-        "y": 229.99993896484375
+        "x": -1823.0,
+        "y": 229.99996948242188
     }
 }
 
